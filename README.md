@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/assets/banner.jpg" alt="TigerSB VPN client" width="100%">
+  <img src="docs/assets/banner.jpg" alt="TigerSB — VPN-клиент" width="100%">
 </p>
 
 <p align="center">
@@ -23,153 +23,151 @@
 </p>
 
 <p align="center">
-  <a href="README.ru.md">🇷🇺 Русский</a> &nbsp;|&nbsp; 🇬🇧 <b>English</b>
+  🇷🇺 <b>Русский</b> &nbsp;|&nbsp; <a href="README.en.md">🇬🇧 English</a>
 </p>
 
 ---
 
-**TigerSB** is a VPN app with nothing to set up: paste a key and you are connected. It picks the fastest server by itself, decides which sites go through the VPN and which go direct, and keeps the connection up when the network changes. It works with its own panel, [TigerSB-panel](https://github.com/Stilltiger45/TigerSB-panel), and with subscriptions from other VPNs (Marzban, 3x-ui, Remnawave and others), including Clash (YAML) and sing-box (JSON) configs, and with WireGuard and AmneziaWG.
+**TigerSB** — VPN-приложение, в котором ничего не нужно настраивать: вставил ключ — и подключился. Оно само выбирает самый быстрый сервер, само решает, какие сайты открывать через VPN, а какие напрямую, и само держит связь при смене сети. Работает со своей панелью [TigerSB-panel](https://github.com/Stilltiger45/TigerSB-panel) и с подписками других VPN (Marzban, 3x-ui, Remnawave и другие), в том числе с конфигами Clash (YAML) и sing-box (JSON), а также с WireGuard и AmneziaWG.
 
 <p align="center">
-  <img src="docs/assets/screens.jpg" alt="App screens: key, Smart, Basic and All modes, About" width="100%">
+  <img src="docs/assets/screens.jpg" alt="Экраны приложения: ключ, режимы «Умная», «Базовая», «Все» и «О приложении»" width="100%">
 </p>
 
-<sub>The app interface is in Russian.</sub>
+**Оглавление:** [Для пользователей](#для-пользователей) · [Для разработчиков](#для-разработчиков)
 
-**Contents:** [For users](#for-users) · [For developers](#for-developers)
+# Для пользователей
 
-# For users
+## Быстрый старт
 
-## Quick start
+1. **Скачайте приложение:**
+   - Android 7+: [TigerSB-android.apk](https://github.com/Stilltiger45/TigerSB-client/releases/latest/download/TigerSB-android.apk). Для старых 32-битных телефонов: [TigerSB-android-old-phones.apk](https://github.com/Stilltiger45/TigerSB-client/releases/latest/download/TigerSB-android-old-phones.apk).
+   - Windows 10 и 11: [TigerSB-windows-x64.exe](https://github.com/Stilltiger45/TigerSB-client/releases/latest/download/TigerSB-windows-x64.exe) для обычных компьютеров на Intel и AMD, [TigerSB-windows-arm64.exe](https://github.com/Stilltiger45/TigerSB-client/releases/latest/download/TigerSB-windows-arm64.exe) для компьютеров на ARM (например, со Snapdragon).
+2. **Установите:** на телефоне откройте файл и разрешите установку, на компьютере запустите установщик.
+3. **Добавьте ключ** одним из способов:
+   - откройте ссылку `tigersb://…` из Telegram, почты или панели — приложение откроется с уже вставленным ключом;
+   - отсканируйте QR-код (на телефоне);
+   - вставьте ключ вручную: подойдут `tigersb://`, ссылка на подписку `https://` или ссылки `vless://`, `vmess://`, `trojan://`, `ss://`, `hysteria2://`, `tuic://`, `mierus://`, `mieru://`, `naive+https://`, `naive+quic://`, `wireguard://`, ключ Amnezia `vpn://` или текст конфига WireGuard / AmneziaWG (`.conf`).
+4. **Нажмите кнопку подключения.** Всё.
 
-1. **Download the app:**
-   - Android 7+: [TigerSB-android.apk](https://github.com/Stilltiger45/TigerSB-client/releases/latest/download/TigerSB-android.apk). For old 32-bit phones: [TigerSB-android-old-phones.apk](https://github.com/Stilltiger45/TigerSB-client/releases/latest/download/TigerSB-android-old-phones.apk).
-   - Windows 10 and 11: [TigerSB-windows-x64.exe](https://github.com/Stilltiger45/TigerSB-client/releases/latest/download/TigerSB-windows-x64.exe) for ordinary Intel and AMD computers, [TigerSB-windows-arm64.exe](https://github.com/Stilltiger45/TigerSB-client/releases/latest/download/TigerSB-windows-arm64.exe) for ARM computers (Snapdragon, for example).
-2. **Install it:** on the phone open the file and allow the install; on the computer run the installer.
-3. **Add a key** in any of these ways:
-   - open a `tigersb://…` link from Telegram, email or the panel, and the app opens with the key already filled in;
-   - scan a QR code (on the phone);
-   - paste the key by hand: `tigersb://`, an `https://` subscription link, or `vless://`, `vmess://`, `trojan://`, `ss://`, `hysteria2://`, `tuic://`, `mierus://`, `mieru://`, `naive+https://`, `naive+quic://`, `wireguard://` links, an Amnezia `vpn://` key or the text of a WireGuard / AmneziaWG config (`.conf`).
-4. **Press the connect button.** That's it.
+Ключ выдаёт тот, кто держит сервер: в [TigerSB-panel](https://github.com/Stilltiger45/TigerSB-panel) он на вкладке «Пользователи». Приложение обновляется само: меню справа → «Проверить обновление».
 
-The key comes from whoever runs the server: in [TigerSB-panel](https://github.com/Stilltiger45/TigerSB-panel) it is on the Users tab. The app updates itself: menu on the right → «Проверить обновление» (Check for update).
+На Windows VPN держит служба: он работает и при закрытом окне. В меню «⋮» → «Настройки запуска» можно включить запуск вместе с Windows, и выбрать, в каком виде: открытым, свёрнутым или закрытым (окна нет, VPN включается сам). Если VPN был включён, после перезагрузки он включится сам.
 
-On Windows a system service holds the VPN, so it keeps working with the window closed. Menu «⋮» → «Настройки запуска» (Startup settings) starts the app with Windows: open, minimized, or with no window at all (the VPN comes back on by itself). If the VPN was on, it comes back on after a reboot.
+## Режимы
 
-## Modes
+- **Умная** (по умолчанию) — как «Базовая», и обход блокировок DPI подбирается сам под вашу сеть.
+- **Базовая** — российские сайты, банки и госуслуги напрямую, всё остальное через VPN.
+- **Все** — весь трафик через VPN, кроме локальной сети.
 
-- **Smart** (default): routes like Basic, with DPI evasion tuned for your network automatically.
-- **Basic**: Russian sites, banks and government services go direct, everything else goes through the VPN.
-- **All**: all traffic goes through the VPN except the local network.
+## Что ещё умеет
 
-## What else it does
+- **Приложения мимо VPN** (на Android). MAX, ВК, Яндекс, банки, госприложения, маркетплейсы и приложения операторов связи всегда идут мимо VPN и не видят туннель и адрес сервера. Свои приложения можно добавить в список. На Windows этот пункт называется «Процессы мимо VPN»: там выбираются запущенные программы, например игра, где аккаунт привязан к региону.
+- **Протоколы под себя.** В меню «Протоколы» можно выключить протоколы, которые в ваших сетях работают плохо: VPN пойдёт через остальные. У Mieru и NaïveProxy в названии всегда указано, как они идут: TCP, UDP или QUIC, а у AmneziaWG — версия (1, 2 или 3), и их можно выключать по отдельности.
+- **Надёжная связь.** Упавший сервер заменяется за секунды, при переходе между Wi-Fi и мобильной сетью VPN не отключается.
+- **Несколько профилей.** Имя профиля вверху экрана открывает список: переключение одним нажатием, у каждого «Обновить», «Ссылка» и «Удалить».
+- **Удобства.** Скорость, трафик и пинг на главном экране, плитка в шторке, протокол в уведомлении, автообновление профиля и списков блокировок, «Отправить журнал» в меню, светлая и тёмная тема в «О приложении».
+- **Стили.** В «О приложении» есть несколько стилей оформления: у каждого свой цвет, значок на рабочем столе, слова в описании режимов и эффекты вокруг кнопки. Какие именно, узнаете сами.
 
-- **Apps outside the VPN** (on Android). MAX, VK, Yandex, banking, government, marketplace and mobile operator apps always bypass the VPN, so they cannot see the tunnel or the server address. You can add your own apps to the list. On Windows the same menu item is «Процессы мимо VPN» (Programs outside the VPN): pick running programs, for example a game where your account is tied to your region.
-- **Protocols your way.** The «Протоколы» menu turns off the protocols that work poorly on your networks; the VPN goes through the others. Mieru and NaïveProxy always show how they run (TCP, UDP or QUIC) and AmneziaWG its version (1, 2 or 3), so each can be turned off on its own.
-- **Stable connection.** A dead server is replaced within seconds, and the VPN stays on when the phone switches between Wi-Fi and mobile data.
-- **Several profiles.** The profile name at the top opens a list: switch with one tap; each has Refresh, Link and Delete.
-- **Extras.** Speed, traffic and ping on the home screen, a quick settings tile, the protocol in the notification, automatic profile and block-list updates, "Send log" in the menu, light and dark themes under About.
-- **Styles.** About also has several looks for the app, each with its own colour, home screen icon, words for the modes and effects around the button. Which ones is for you to find out.
+# Для разработчиков
 
-# For developers
+## Компоненты
 
-## Components
-
-| Component | Role | License |
+| Компонент | Зачем | Лицензия |
 |---|---|---|
-| [Xray-core](https://github.com/XTLS/Xray-core) 26.3.27 | VPN core: VLESS (Reality, XHTTP, gRPC), VMess, Trojan, Shadowsocks, Hysteria 2; routing, balancer, latency tests | MPL-2.0 |
-| [sing-quic](https://github.com/SagerNet/sing-quic) from sing-box | TUIC v5, plugged into Xray as a regular outbound | GPL-3.0 |
-| [mieru](https://github.com/enfein/mieru) | Mieru client (TCP and UDP), plugged into Xray as a regular outbound | GPL-3.0 |
-| own code (`internal/naive`) | NaïveProxy client: CONNECT with padding over HTTP/2 in TLS with Chrome's fingerprint or over HTTP/3 in QUIC, plugged into Xray as a regular outbound | GPL-3.0 |
-| [amneziawg-go](https://github.com/amnezia-vpn/amneziawg-go) | WireGuard and AmneziaWG 1, 2 and 3 (junk packets, padding, header ranges, I1–I5 signature packets, header protection) with its own in-memory network stack, plugged into Xray as a regular outbound | MIT |
-| [gVisor](https://gvisor.dev) | network stack for the system VPN (TUN) | Apache-2.0 |
-| [Go](https://go.dev) 1.26 and gomobile | client core, the `tigersb-core` CLI, Android library | BSD-3-Clause |
-| [Flutter](https://flutter.dev) 3.47 and Dart | app interface | BSD-3-Clause |
-| [Kotlin](https://kotlinlang.org) 2.4 | Android system VPN (VpnService), network watcher, Keystore | Apache-2.0 |
-| [Wintun](https://www.wintun.net) and [winipcfg](https://git.zx2c4.com/wireguard-windows/) | the VPN network adapter on Windows, its address, routes and DNS | Wintun: free redistribution, winipcfg: MIT |
-| [Inno Setup](https://jrsoftware.org/isinfo.php) | the Windows installer | its own, free |
+| [Xray-core](https://github.com/XTLS/Xray-core) 26.3.27 | ядро VPN: VLESS (Reality, XHTTP, gRPC), VMess, Trojan, Shadowsocks, Hysteria 2; маршрутизация, балансировщик, замер задержки | MPL-2.0 |
+| [sing-quic](https://github.com/SagerNet/sing-quic) из sing-box | протокол TUIC v5, встроен в Xray как обычный исходящий | GPL-3.0 |
+| [mieru](https://github.com/enfein/mieru) | клиент Mieru (TCP и UDP), встроен в Xray как обычный исходящий | GPL-3.0 |
+| свой код (`internal/naive`) | клиент NaïveProxy: CONNECT с отбивкой по HTTP/2 поверх TLS с отпечатком Chrome или по HTTP/3 поверх QUIC, встроен в Xray как обычный исходящий | GPL-3.0 |
+| [amneziawg-go](https://github.com/amnezia-vpn/amneziawg-go) | WireGuard и AmneziaWG 1, 2 и 3 (мусорные пакеты, отбивка, заголовки-диапазоны, пакеты-подписи I1–I5, защита заголовков) со своим сетевым стеком в памяти, встроен в Xray как обычный исходящий | MIT |
+| [gVisor](https://gvisor.dev) | сетевой стек системного VPN (TUN) | Apache-2.0 |
+| [Go](https://go.dev) 1.26 и gomobile | ядро клиента, консольная утилита `tigersb-core`, библиотека для Android | BSD-3-Clause |
+| [Flutter](https://flutter.dev) 3.47 и Dart | интерфейс приложения | BSD-3-Clause |
+| [Kotlin](https://kotlinlang.org) 2.4 | системный VPN Android (VpnService), слежение за сетью, Keystore | Apache-2.0 |
+| [Wintun](https://www.wintun.net) и [winipcfg](https://git.zx2c4.com/wireguard-windows/) | сетевой адаптер VPN на Windows, его адрес, маршруты и DNS | Wintun: свободное распространение, winipcfg: MIT |
+| [Inno Setup](https://jrsoftware.org/isinfo.php) | установщик для Windows | своя свободная |
 
-Code layout: `pkg/profile` is the profile and key format (the panel uses it too), `internal/` is the core (subscriptions, Xray config builder, routing and DPI evasion, TUIC, Mieru, NaïveProxy and AmneziaWG, meters, network auto-tuning), `mobile/` is the core's API (gomobile for Android; the Windows service calls it), `desktop/` and `cmd/tigersb-service` are the Windows VPN service, `app/` is the Flutter app (Kotlin for Android, C++ for the Windows window), `cmd/tigersb-core` is the CLI.
+Код по папкам: `pkg/profile` — формат профиля и ключа (его же использует панель), `internal/` — ядро (подписки, сборка конфига Xray, маршрутизация и обход DPI, TUIC, Mieru, NaïveProxy и AmneziaWG, замеры, автонастройка сети), `mobile/` — API ядра (для Android через gomobile, на Windows его вызывает служба), `desktop/` и `cmd/tigersb-service` — служба VPN для Windows, `app/` — приложение на Flutter (Kotlin для Android, C++ для окна Windows), `cmd/tigersb-core` — консольная утилита.
 
-## How it works
+## Как это работает
 
-- **One core everywhere.** Xray-core runs inside the process, with no separate programs. On Android traffic arrives through the system VPN (TUN on gVisor), and no local ports are open.
-- **Windows.** The core runs in the `tigersb-service` service (SYSTEM) and traffic arrives through the Wintun adapter «TigerSB», which the service gives an address, the 0/1 and 128/1 routes, DNS and the MTU. The core binds its own connections to the real interface (`IP_UNICAST_IF`), so they never enter the tunnel. The app runs without administrator rights and controls the service over 127.0.0.1 with a token from a file only the computer's users can read. The watchdog and the network follow are the same as on Android.
-- **Smart routing.** Routes like Basic (Russian sites direct, the rest through the VPN), plus DPI evasion for every protocol over TCP (Xray, NaïveProxy, Mieru): fragmentation instead of zapret, with the Xray preset tuned on every connect, network change and channel failure. Protocols over QUIC (Hysteria 2, TUIC, NaïveProxy QUIC) send noise before each connection. The protocol's name shows what was added. The protocol is picked by speed, with no TCP priority. The LTE mode and MTU tuning work in every mode. Details: [docs/profile.md](docs/profile.md#режим-auto-умная) (in Russian).
-- **List mode** (`main`, in the CLI) splits traffic three ways from the TigerSB profile: blocked sites go through the exit abroad, everything else through the exit in Russia (the ISP sees nothing, sites see a Russian IP), and banks, government services and universities go direct.
-- **Stability.** In Basic and All the protocol is chosen from smoothed measurements without flapping between servers. The channel is checked with two GETs to t.me and YouTube over one connection; two failures in a row reopen the connections to the servers and four restart the core. A network change does not rebuild the tunnel, and with no internet at all the client waits instead of restarting. The MTU (1480, 1460 or 1280) follows how large a packet reaches the server without fragmenting; on mobile data TCP segments are clamped to that path and the operator's NAT is kept open.
+- **Одно ядро на всех платформах.** Xray-core запускается внутри процесса, без отдельных программ. На Android трафик приходит через системный VPN (TUN на gVisor), локальных портов нет.
+- **Windows.** Ядро работает в службе `tigersb-service` (SYSTEM), трафик приходит через адаптер Wintun «TigerSB»: служба задаёт ему адрес, маршруты 0/1 и 128/1, DNS и MTU. Свои соединения ядро привязывает к настоящему интерфейсу (`IP_UNICAST_IF`), поэтому они не уходят в туннель. Приложение запускается без прав администратора и управляет службой по 127.0.0.1 с токеном из файла, который могут читать только пользователи компьютера. Сторож и переход между сетями те же, что на Android.
+- **Умная маршрутизация.** Маршруты как в «Базовой» (российские сайты напрямую, остальное через VPN), плюс обход DPI для всех протоколов поверх TCP (Xray, NaïveProxy, Mieru): фрагментация вместо zapret, для Xray набор подбирается сам при каждом включении, смене сети и сбое канала. Протоколы поверх QUIC (Hysteria 2, TUIC, NaïveProxy QUIC) посылают шум перед соединением. Что добавлено, видно в названии протокола. Протокол выбирается по скорости, без приоритета TCP. Режим LTE и подбор MTU работают во всех режимах. Подробно: [docs/profile.md](docs/profile.md#режим-auto-умная).
+- **Режим по спискам** (`main`, в консольной утилите) разводит трафик по профилю TigerSB на три направления: заблокированное — через выход за границей, остальное — через выход в РФ (провайдер не видит трафик, сайты видят российский IP), банки, госуслуги и вузы — напрямую.
+- **Устойчивость.** В «Базовой» и «Все» протокол выбирается по сглаженным замерам и не прыгает между серверами. Канал проверяется двумя GET к t.me и YouTube по одному соединению; после двух неудач подряд соединения к серверам открываются заново, после четырёх ядро перезапускается. При смене сети туннель не пересобирается, а без интернета клиент ждёт, а не перезапускается. MTU (1480, 1460 или 1280) подбирается по тому, какой пакет доходит до сервера без фрагментации; на мобильной сети TCP-сегменты подгоняются под этот путь, а NAT оператора держится открытым.
 
-## Security
+## Безопасность и защита
 
-- **Signed profile.** The TigerSB profile is signed with Ed25519, and the panel's public key is pinned in the `tigersb://` key (`pk`). A profile with any other signature is rejected, so nobody on the way can swap the servers. For an `https://` link without `pk`, the key of the first profile received is pinned. Subscriptions are fetched over HTTPS only.
-- **Certificate pinning.** For servers with a self-signed certificate (`insecure=1` in the link) the client remembers the certificate's SHA-256 at import and accepts only that one afterwards, instead of the unsafe `allowInsecure`.
-- **Key storage.** The state file with the subscription key is encrypted with AES-256-GCM, and the encryption key is kept in Android Keystore. App backups are off (`allowBackup=false`). On Windows the service's data in `%ProgramData%\TigerSB\data` is open only to the system and administrators, and the encryption key is sealed with DPAPI.
-- **Screen protection.** `FLAG_SECURE` blocks screenshots and screen recording, taps through other windows are ignored, and other apps' overlays are hidden.
-- **App isolation.** MAX, VK, Yandex, banking, government, marketplace and mobile operator apps are excluded from the tunnel by the system (`addDisallowedApplication`) and cannot see the server address. The panel cannot turn this list off.
-- **Updates.** The app takes `version.json` and the APK only from this repository's GitHub release and hands the APK to the system installer. Android installs an update only when it is signed with the same key as the installed version. On Windows the app takes `version-windows.json` and the installer of its architecture from the same release.
-- **Device limit.** When fetching a subscription the client sends `x-hwid` and device details, as Remnawave and similar panels expect, so the server can count devices.
+- **Подписанный профиль.** Профиль TigerSB подписан Ed25519, а публичный ключ панели закреплён в ключе `tigersb://` (`pk`). Профиль с чужой подписью отклоняется, поэтому подменить серверы по дороге нельзя. Для ссылки `https://` без `pk` закрепляется ключ первого полученного профиля. Подписка скачивается только по HTTPS.
+- **Закрепление сертификата.** Для серверов с самоподписанным сертификатом (`insecure=1` в ссылке) клиент при импорте запоминает SHA-256 сертификата и дальше принимает только его, вместо небезопасного `allowInsecure`.
+- **Хранение ключа.** Файл состояния с ключом подписки зашифрован AES-256-GCM, а ключ шифрования хранится в Android Keystore. Резервные копии приложения выключены (`allowBackup=false`). На Windows данные службы в `%ProgramData%\TigerSB\data` открыты только системе и администраторам, а ключ шифрования запечатан DPAPI.
+- **Защита экрана.** `FLAG_SECURE` запрещает скриншоты и запись экрана, касания через чужие окна не принимаются, оверлеи других приложений скрываются.
+- **Изоляция приложений.** MAX, ВК, Яндекс, банки, госприложения, маркетплейсы и приложения операторов связи исключены из туннеля системно (`addDisallowedApplication`) и не видят адрес сервера. Панель не может выключить этот список.
+- **Обновления.** Приложение берёт `version.json` и APK только из релиза этого репозитория на GitHub и передаёт APK системному установщику. Android ставит обновление, только если оно подписано тем же ключом, что и установленная версия. На Windows приложение скачивает из того же релиза `version-windows.json` и установщик своей архитектуры.
+- **Лимит устройств.** При скачивании подписки клиент присылает `x-hwid` и данные устройства, как принято у Remnawave и похожих панелей, чтобы сервер мог считать устройства.
 
-## Command-line tool
+## Консольная утилита
 
 ```bash
 go build -o tigersb-core ./cmd/tigersb-core
 
-./tigersb-core import 'tigersb://add?url=...&pk=...'   # or https://…, vless://…, hysteria2://…, tuic://…, mierus://…, naive+https://…
-./tigersb-core run                                     # SOCKS5 127.0.0.1:10808, HTTP 127.0.0.1:10809, user tigersb, password in proxy-password
+./tigersb-core import 'tigersb://add?url=...&pk=...'   # или https://…, vless://…, hysteria2://…, tuic://…, mierus://…, naive+https://…
+./tigersb-core run                                     # SOCKS5 127.0.0.1:10808, HTTP 127.0.0.1:10809, логин tigersb, пароль в proxy-password
 ```
 
 <details>
-<summary><b>All commands and modes</b></summary>
+<summary><b>Все команды и режимы</b></summary>
 
-| Command | What it does |
+| Команда | Что делает |
 |---|---|
-| `tigersb-core import <key>` | add a key and download the profile |
-| `tigersb-core update` | refresh the profile from the subscription |
-| `tigersb-core show` | show exits, transports and list sizes |
-| `tigersb-core run [-mode auto\|main\|all\|off]` | run the VPN with local SOCKS and HTTP ports |
-| `tigersb-core config [-mode …]` | print the Xray config that would run |
-| `tigersb-core keygen` | create profile signing keys (for the panel) |
-| `tigersb-core sign -key … -in …` | sign a profile |
-| `tigersb-core link -url … -pk …` | build a `tigersb://` key |
+| `tigersb-core import <ключ>` | добавить ключ и скачать профиль |
+| `tigersb-core update` | обновить профиль по подписке |
+| `tigersb-core show` | показать выходы, транспорты и размер списков |
+| `tigersb-core run [-mode auto\|main\|all\|off]` | запустить VPN с локальными портами SOCKS и HTTP |
+| `tigersb-core config [-mode …]` | напечатать конфиг Xray, который будет запущен |
+| `tigersb-core keygen` | создать ключи подписи профиля (для панели) |
+| `tigersb-core sign -key … -in …` | подписать профиль |
+| `tigersb-core link -url … -pk …` | собрать ключ `tigersb://` |
 
-Modes: `auto` tries every site through every server (default), `basic` sends Russian sites, banks and universities direct and the rest through the VPN, `main` uses the three-way lists, `all` sends everything through the VPN, `off` disables the VPN.
+Режимы: `auto` — проверка каждого сайта через все серверы (по умолчанию), `basic` — российские сайты, банки и вузы напрямую, остальное через VPN, `main` — три направления по спискам, `all` — всё через VPN, `off` — без VPN.
 
-If the profile uses `geosite:` or `geoip:`, `run` downloads `geosite.dat` and `geoip.dat` into the state folder and keeps only the lists it needs. Use `-assets` to point at your own folder.
+Если профиль использует `geosite:` или `geoip:`, `run` сам скачивает `geosite.dat` и `geoip.dat` в каталог состояния и оставляет в них только нужные списки. Свой каталог с файлами можно указать через `-assets`.
 
-State (the key and the last profile) lives in `%AppData%\TigerSB` on Windows and `~/.config/TigerSB` on Linux, readable only by the user.
+Состояние (ключ и последний профиль) хранится в `%AppData%\TigerSB` на Windows и `~/.config/TigerSB` на Linux, файл доступен только пользователю.
 
 </details>
 
-## Build and test
+## Сборка и тесты
 
 ```bash
 go test ./...
 CGO_ENABLED=0 go build -o tigersb-core ./cmd/tigersb-core
 ```
 
-The tests build configs for every mode and check that the real Xray-core accepts them.
+Тесты собирают конфиги для всех режимов и проверяют, что их принимает настоящий Xray-core.
 
-The Android app lives in `app/` (Flutter, with the system VPN in Kotlin under `app/android/app/src/main/kotlin`). Its core is built from the `mobile/` package with gomobile:
+Android-приложение лежит в `app/` (Flutter, системный VPN на Kotlin в `app/android/app/src/main/kotlin`). Ядро для него собирается из пакета `mobile/` через gomobile:
 
 ```bash
-scripts/build-core-android.sh        # needs the Android SDK and NDK
+scripts/build-core-android.sh        # нужны Android SDK и NDK
 cd app && flutter build apk --split-per-abi
 ```
 
-The Windows app is built on Windows (Visual Studio with C++ and [Inno Setup](https://jrsoftware.org/isinfo.php) needed):
+Приложение для Windows собирается на Windows (нужны Visual Studio с C++ и [Inno Setup](https://jrsoftware.org/isinfo.php)):
 
 ```bash
-GOARCH=amd64 go build -o dist/service/tigersb-service.exe ./cmd/tigersb-service   # put wintun.dll of the same architecture next to it
+GOARCH=amd64 go build -o dist/service/tigersb-service.exe ./cmd/tigersb-service   # рядом положите wintun.dll той же архитектуры
 cd app && flutter build windows
 iscc /DArch=x64 /DAppDir=... /DServiceDir=... windows/installer/TigerSB.iss
 ```
 
-Usually you don't need to: GitHub Actions builds the APK and the Windows installers (artifact `TigerSB-windows`, with a check of the installed VPN on Windows) for every pull request (Actions tab, artifact `TigerSB-android`) and publishes the release from a tag. Publishing a version and setting the APK signing key: [docs/releases.md](docs/releases.md). Profile and key format: [docs/profile.md](docs/profile.md) (both in Russian).
+Обычно это делать не нужно: GitHub Actions собирает APK и установщики Windows (артефакт `TigerSB-windows`, там же проверка установленного VPN на Windows) на каждый pull request (вкладка Actions, артефакт `TigerSB-android`) и выкладывает релиз по тегу. Как выпустить версию и задать ключ подписи APK: [docs/releases.md](docs/releases.md). Формат профиля и ключа: [docs/profile.md](docs/profile.md).
 
-## Licenses
+## Лицензии
 
-The client is **GPL-3.0**, see [LICENSE](LICENSE). The reason: the TUIC client comes from sing-box (the sing-quic and sing libraries, GPL-3.0), so the whole client is released under that license.
+Клиент распространяется под **GPL-3.0**, см. [LICENSE](LICENSE). Причина: клиент TUIC взят из sing-box (библиотеки sing-quic и sing под GPL-3.0), поэтому и весь клиент открыт под этой лицензией.
 
-- **Other dependencies** are MPL-2.0 (Xray-core), Apache-2.0, BSD, MIT and LGPL, all compatible with GPL-3.0. `scripts/check-licenses.sh` checks them on every pull request.
-- **The full list** with versions is in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md), and the full texts are in the app under «О приложении» (About) → «Лицензии компонентов» (Component licenses).
-- The server side, [TigerSB-panel](https://github.com/Stilltiger45/TigerSB-panel), is GPL-3.0 too.
+- **Остальные зависимости** — MPL-2.0 (Xray-core), Apache-2.0, BSD, MIT и LGPL, все совместимы с GPL-3.0. `scripts/check-licenses.sh` проверяет их на каждом pull request.
+- **Полный список** с версиями — в [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md), полные тексты видны в приложении: «О приложении» → «Лицензии компонентов».
+- Серверная часть, [TigerSB-panel](https://github.com/Stilltiger45/TigerSB-panel), тоже под GPL-3.0.
